@@ -43,7 +43,10 @@ int append_to_buf(char **buf, int *buflen, int *i, int c)
        }
        if (NULL == tmp_buf)
 	{
-	   return(APPEND_FAILURE);
+	  free(*buf);
+	  *buf = NULL;
+	  *buflen = 0;
+	  return(APPEND_FAILURE);
 	}
        *buf = tmp_buf;
 #ifdef DEBUG
@@ -54,4 +57,3 @@ int append_to_buf(char **buf, int *buflen, int *i, int c)
    (*i)++;
    return(APPEND_SUCCESS);
 }
-
