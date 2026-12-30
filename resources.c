@@ -72,6 +72,8 @@ get_string_resource (char *res_name, char *res_class)
   if (XrmGetResource (db, full_name, full_class, &type, &value))
     {
       char *str = (char *) malloc (value.size + 1);
+      if (str == NULL)
+	  return 0;
       strncpy (str, (char *) value.addr, value.size);
       str [value.size] = 0;
       return str;
