@@ -21,10 +21,10 @@ EXTRA_DIST = SshAskpass-1337.ad SshAskpass-NeXTish.ad \
 	SshAskpass-default.ad SshAskpass-green.ad SshAskpass-motif.ad
 
 SshAskpass_ad.h: $(srcdir)/$(APP_DEFAULTS_FILE)
-	sed -n '/^[^!]/s/.*/"&",/p' <$< >$@
+	sed -n '/^[^!]/s/.*/"&",/p' <$(srcdir)/$(APP_DEFAULTS_FILE) >$@
 
 x11-ssh-askpass.1x: x11-ssh-askpass.man
-	cp $< $@
+	cp x11-ssh-askpass.man $@
 
 SshAskpass: $(srcdir)/$(APP_DEFAULTS_FILE)
-	cp $< $@
+	cp $(srcdir)/$(APP_DEFAULTS_FILE) $@
