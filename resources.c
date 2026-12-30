@@ -40,13 +40,6 @@ extern char *progname;
 extern char *progclass;
 extern XrmDatabase db;
 
-#ifndef isupper
-# define isupper(c)  ((c) >= 'A' && (c) <= 'Z')
-#endif
-#ifndef _tolower
-# define _tolower(c)  ((c) - 'A' + 'a')
-#endif
-
 char *
 get_string_resource (char *res_name, char *res_class)
 {
