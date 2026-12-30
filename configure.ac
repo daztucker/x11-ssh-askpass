@@ -89,5 +89,13 @@ AC_ARG_ENABLE([installing-app-defaults],
 AM_CONDITIONAL([INSTALL_APP_DEFAULTS],
     [test "x$install_app_defaults" = "xyes"])
 
+AC_ARG_WITH([cflags],
+    [ --with-cflags=[flags]   Specify additional compiler flags], [
+	if test "x$withval" != "xyes" && test "x$withval" != "xno"; then
+		CFLAGS="$CFLAGS $withval"
+	fi
+    ]
+)
+
 AC_CONFIG_FILES([Makefile])
 AC_OUTPUT()
