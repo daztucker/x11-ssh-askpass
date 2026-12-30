@@ -98,17 +98,22 @@ void freeFontIf(AppInfo *app, XFontStruct *f)
 
 XFontStruct *getFontResource(AppInfo *app, char *instanceName, char *className)
 {
-   char *fallbackFont = "fixed";
-   
+   char *s = NULL, *fallbackFont = "fixed";
    XFontStruct *f = NULL;
-   char *s = get_string_resource(instanceName, className);
-   f = XLoadQueryFont(app->dpy, (s ? s : fallbackFont));
-   if (!f) {
+
+   if ((s = get_string_resource(instanceName, className)) != NULL)
+      f = XLoadQueryFont(app->dpy, s);
+   if (f == NULL) {
       f = XLoadQueryFont(app->dpy, fallbackFont);
    }
-   if (s) {
-      free(s);
+
+   if (f == NULL) {
+        fprintf(stderr, "%s[%ld]: unable to load font.\n",
+	   app->appName, (long)app->pid);
+        exit(EXIT_STATUS_ERROR);
    }
+
+   free(s);
    return(f);
 }
 
