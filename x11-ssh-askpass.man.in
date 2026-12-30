@@ -280,8 +280,8 @@ the string to display on the button.
 the font to use for this button label.
 .El
 .Sh FILES
-.Bl -tag -width "/usr/X11R6/lib/X11/app-defaults/SshAskpass" -compact
-.It Pa /usr/X11R6/lib/X11/app-defaults/SshAskpass
+.Bl -tag -width "@APP_DEFAULTS_DIR@/SshAskpass" -compact
+.It Pa @APP_DEFAULTS_DIR@/SshAskpass
 .El
 .Sh SEE ALSO
 .Xr X 1 ,

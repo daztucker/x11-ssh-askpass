@@ -89,5 +89,5 @@ AC_ARG_ENABLE([installing-app-defaults],
 AM_CONDITIONAL([INSTALL_APP_DEFAULTS],
     [test "x$install_app_defaults" = "xyes"])
 
-AC_CONFIG_FILES([Makefile x11-ssh-askpass.man])
+AC_CONFIG_FILES([Makefile])
 AC_OUTPUT()

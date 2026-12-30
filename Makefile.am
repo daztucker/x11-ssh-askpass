@@ -18,13 +18,17 @@ man1_MANS = x11-ssh-askpass.1x
 BUILT_SOURCES = SshAskpass_ad.h x11-ssh-askpass.1x
 
 EXTRA_DIST = SshAskpass-1337.ad SshAskpass-NeXTish.ad \
-	SshAskpass-default.ad SshAskpass-green.ad SshAskpass-motif.ad
+	SshAskpass-default.ad SshAskpass-green.ad SshAskpass-motif.ad \
+	x11-ssh-askpass.man.in
 
 SshAskpass_ad.h: $(srcdir)/$(APP_DEFAULTS_FILE)
 	sed -n '/^[^!]/s/.*/"&",/p' <$(srcdir)/$(APP_DEFAULTS_FILE) >$@
 
-x11-ssh-askpass.1x: x11-ssh-askpass.man
-	cp x11-ssh-askpass.man $@
+x11-ssh-askpass.1x: $(srcdir)/x11-ssh-askpass.man.in Makefile
+	sed -e 's|@NAME@|$(NAME)|g' \
+	    -e 's|@VERSION@|$(VERSION)|g' \
+	    -e 's|@APP_DEFAULTS_DIR@|$(askpassconfdir)|g' \
+	    <$(srcdir)/x11-ssh-askpass.man.in >$@
 
 SshAskpass: $(srcdir)/$(APP_DEFAULTS_FILE)
 	cp $(srcdir)/$(APP_DEFAULTS_FILE) $@
