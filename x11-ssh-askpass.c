@@ -1309,15 +1309,15 @@ void handleKeyPress(AppInfo *app, XEvent *event)
 {
    char s[2];
    int n;
-   
+
    if (event->xkey.send_event) {
       /* Pay no attention to synthetic key events. */
       return;
    }
    cancelInputTimeout(app);
    n = XLookupString(&(event->xkey), s, 1, NULL, NULL);
-   
-   if (1 != n) {
+
+   if (1 != n || s[0] == '\0') {
       return;
    }
    s[1] = '\0';
