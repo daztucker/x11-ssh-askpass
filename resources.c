@@ -135,24 +135,6 @@ get_integer_resource (char *res_name, char *res_class, int default_value)
   return default_value;
 }
 
-double
-get_float_resource (char *res_name, char *res_class)
-{
-  double val;
-  char c, *s = get_string_resource (res_name, res_class);
-  if (! s) return 0.0;
-  if (1 == sscanf (s, " %lf %c", &val, &c))
-    {
-      free (s);
-      return val;
-    }
-  fprintf (stderr, "%s: %s must be a float, not %s.\n",
-	   progname, res_name, s);
-  free (s);
-  return 0.0;
-}
-
-
 unsigned int
 get_pixel_resource (char *res_name, char *res_class,
 		    Display *dpy, Colormap cmap, unsigned int default_value)

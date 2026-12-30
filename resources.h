@@ -28,7 +28,6 @@
 extern char *get_string_resource (char*,char*);
 extern Bool get_boolean_resource (char*,char*,Bool);
 extern int get_integer_resource (char*,char*,int);
-extern double get_float_resource (char*,char*);
 extern unsigned int get_pixel_resource (char*,char*,Display*,Colormap,unsigned int);
 
 #endif /* __XSCREENSAVER_RESOURCES_H__ */
