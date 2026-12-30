@@ -21,6 +21,7 @@
  * appear in supporting documentation.
  */
 
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -32,7 +33,11 @@
 int append_to_buf(char **buf, int *buflen, int *i, int c)
 {
    char *tmp_buf;
-   
+   size_t tmp_len = (size_t)*buflen + BUF_CHUNK_SIZE;
+
+   if (tmp_len >= INT_MAX / sizeof(**buf))
+       return(APPEND_FAILURE);
+
    if (*i >= *buflen)
     {
        *buflen += BUF_CHUNK_SIZE;
