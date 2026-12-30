@@ -32,33 +32,22 @@
 /* For single-dimensional buffers. */
 int append_to_buf(char **buf, int *buflen, int *i, int c)
 {
-   char *tmp_buf;
-   size_t tmp_len = (size_t)*buflen + BUF_CHUNK_SIZE;
+	char *tmp_buf;
+	size_t tmp_len;
 
-   if (tmp_len >= INT_MAX / sizeof(**buf))
-       return(APPEND_FAILURE);
+	if (*i >= *buflen) {
+		tmp_len = (size_t)*buflen + BUF_CHUNK_SIZE;
+		if (tmp_len >= INT_MAX ||
+		    (tmp_buf = realloc(*buf, tmp_len)) == NULL)
+			return APPEND_FAILURE;
 
-   if (*i >= *buflen)
-    {
-       *buflen += BUF_CHUNK_SIZE;
-       if (NULL == *buf) {
-	  tmp_buf = malloc(sizeof(**buf) * *buflen);
-       } else {
-	  tmp_buf = realloc(*buf, (sizeof(**buf) * *buflen));
-       }
-       if (NULL == tmp_buf)
-	{
-	  free(*buf);
-	  *buf = NULL;
-	  *buflen = 0;
-	  return(APPEND_FAILURE);
-	}
-       *buf = tmp_buf;
+		*buf = tmp_buf;
+		*buflen = tmp_len;
 #ifdef DEBUG
-       printf("-->Allocated buffer of size %d\n", *buflen);
+		printf("-->Allocated buffer of size %d\n", *buflen);
 #endif /* DEBUG */
-    }
-   (*buf)[*i] = (char) c;
-   (*i)++;
-   return(APPEND_SUCCESS);
+	}
+	(*buf)[*i] = (char) c;
+	(*i)++;
+	return APPEND_SUCCESS;
 }
