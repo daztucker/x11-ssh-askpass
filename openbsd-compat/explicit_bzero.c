@@ -8,6 +8,7 @@
 #include "includes.h"
 
 #include <string.h>
+#include <strings.h>
 
 /*
  * explicit_bzero - don't let the compiler optimize away bzero
