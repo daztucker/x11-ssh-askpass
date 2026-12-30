@@ -43,7 +43,7 @@ are as follows:
 .Bl -dash -offset indent 
 .It 
 Configurable via the standard X resource mechanisms
-.Pa /usr/X11R6/lib/X11/app-defaults , 
+.Pa @APP_DEFAULTS_DIR@ , 
 .Pa ~/.Xdefaults , 
 .Xr xrdb 1 , 
 etc.
@@ -248,20 +248,24 @@ and left).
 .It Cm bottomShadowColor ( No class Cm BottomShadowColor )
 The color used by the sides of the widget in the shadow (right and
 bottom). 
-.It Cm shadowThickness ( No class Cm ShadowTickness )
+.It Cm shadowThickness ( No class Cm ShadowThickness )
 The thickness of the 3D border of the widget.
 .It Cm borderColor ( No class Cm BorderColor )
 The color of the border around the widget. 
 .It Cm borderWidth ( No class Cm BorderWidth )
 The width of the border around the widget.
-.It Cm horizontalSpacing ( No class Cm HorizontalSpacing )
+.It Cm horizontalSpacing ( No class Cm Spacing )
 The space to leave on left and right sides of the widget.
-.It Cm verticalSpacing ( No class Cm VerticalSpacing )
+.It Cm verticalSpacing ( No class Cm Spacing )
 The space to leave on top and bottom sides of the widget.
 .El
 .Pp
 The following resources are recognized by the indicator widgets:
 .Bl -tag -width 2n -offset indent
+.It Cm width ( No class Cm Width )
+The width of each indicator, in pixels.
+.It Cm height ( No class Cm Height )
+The height of each indicator, in pixels.
 .It Cm minimumCount ( No class Cm MinimumCount )
 The minimum number of indicators to display in the dialog.
 .It Cm maximumCount ( No class Cm MaximumCount )
