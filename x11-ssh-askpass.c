@@ -1369,11 +1369,9 @@ Bool eventIsInsideButton(AppInfo *app, XEvent *event, ButtonInfo button)
       return(False);
    }
    if ((x >= (button.w3.w.x + button.w3.borderWidth)) &&
-       (x < (button.w3.w.x + button.w3.w.width -
-	     (2 * button.w3.borderWidth))) &&
+       (x < (button.w3.w.x + button.w3.w.width - button.w3.borderWidth)) &&
        (y >= (button.w3.w.y + button.w3.borderWidth)) &&
-       (y < (button.w3.w.y + button.w3.w.height -
-	     (2 * button.w3.borderWidth)))) {
+       (y < (button.w3.w.y + button.w3.w.height - button.w3.borderWidth))) {
       status = True;
    }
    return(status);
