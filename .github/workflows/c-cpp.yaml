@@ -29,14 +29,23 @@ jobs:
     steps:
     - name: install deps
       run: |
+        set -x
         case `uname` in
         Linux)
           sudo apt update && \
-          sudo apt install -y libxt-dev libxinerama-dev autoconf automake
+          sudo apt install -y libxt-dev autoconf automake
+          case "${{ matrix.config }}" in
+            *without-xinerama*) ;;
+            *) sudo apt install -y libxinerama-dev ;;
+          esac
           ;;
         Darwin)
           brew install --cask xquartz
-          brew install autoconf automake libxt libxinerama
+          brew install autoconf automake libxt
+          case "${{ matrix.config }}" in
+            *without-xinerama*) ;;
+            *) brew install libxinerama ;;
+          esac
           ;;
         esac
     - name: checkout git repo
