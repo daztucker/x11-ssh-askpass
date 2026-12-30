@@ -50,14 +50,14 @@ get_string_resource (char *res_name, char *res_class)
 
   result = snprintf(full_name, sizeof(full_name), "%s.%s",
       progname, res_name);
-  if (result == -1 || result >= sizeof(full_name)) {
+  if (result < 0 || (size_t)result >= sizeof(full_name)) {
 	  fprintf(stderr, "%s: resource name too long: %s.%s\n", progname,
 	      progname, res_name);
 	  return 0;
   }
   result = snprintf(full_class, sizeof(full_class), "%s.%s",
       progclass, res_class);
-  if (result == -1 || result >= sizeof(full_class)) {
+  if (result < 0 || (size_t)result >= sizeof(full_class)) {
 	 fprintf(stderr, "%s: resource name too long: %s.%s\n", progname,
 	      progclass, res_class);
 	  return 0;
