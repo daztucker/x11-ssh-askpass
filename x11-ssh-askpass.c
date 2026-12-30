@@ -1118,7 +1118,8 @@ void performGrab(AppInfo *app, int grabType, char *grabTypeName,
       Bool pointerMode = GrabModeAsync;
       Bool keyboardMode = GrabModeAsync;
       /* pointer only */
-      unsigned int eventMask = ButtonPressMask | ButtonReleaseMask;
+      unsigned int eventMask = ButtonPressMask | ButtonReleaseMask |
+	 Button1MotionMask;
       Window confineTo = None;
       Cursor cursor = None;
 
