@@ -54,7 +54,6 @@
 
 #include <X11/Xlib.h>
 #include <X11/Intrinsic.h>
-#include <X11/Shell.h>
 #include <X11/Xos.h>
 #ifdef USE_XINERAMA
 #include <X11/extensions/Xinerama.h>

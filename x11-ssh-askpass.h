@@ -38,7 +38,6 @@
 
 #include <X11/Xlib.h>
 #include <X11/Intrinsic.h>
-#include <X11/Shell.h>
 
 #define EXIT_STATUS_ACCEPT	0
 #define EXIT_STATUS_CANCEL	1

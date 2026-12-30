@@ -48,7 +48,7 @@ Configurable via the standard X resource mechanisms
 .Xr xrdb 1 , 
 etc.
 .It 
-Requires only stock X11 libraries (\%libXt, \%libX11, \%libSM, \%libICE).
+Requires only stock X11 libraries (\%libXt, \%libX11).
 .It 
 Can be configured to grab the keyboard and/or pointer (grabs the
 keyboard by default, not the pointer).

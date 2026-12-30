@@ -4,8 +4,6 @@ AC_CONFIG_HEADERS([config.h])
 AC_PROG_CC
 PKG_CHECK_MODULES([X11],[x11])
 PKG_CHECK_MODULES([XT],[xt])
-PKG_CHECK_MODULES([SM],[sm])
-PKG_CHECK_MODULES([ICE],[ice])
 
 AC_ARG_WITH([xinerama],
     [  --with-xinerama=yes|no  Enable/disable use of Xinerama],
