@@ -146,7 +146,7 @@ unsigned int getUnsignedIntegerResource(AppInfo *app, char *instanceName,
    if (NULL == s) {
       return(defaultValue);
    }
-   while ((*cp) && isspace(*cp)) {
+   while ((*cp) && isspace((unsigned char)*cp)) {
       /* Skip whitespace. */
       cp++;
    }
@@ -207,7 +207,7 @@ long getResolutionResource(AppInfo *app, char *instanceName, char *className,
 	 resolution = -(resolution);
       }
       for (i = 0; i < (sizeof(units) - 1); i++) {
-	 units[i] = tolower(units[i]);
+	 units[i] = tolower((unsigned char)units[i]);
       }
       if ((0 == strcmp(units, "in")) ||
 	  (0 == strcmp(units, "i")) ||
