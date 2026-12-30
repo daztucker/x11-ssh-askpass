@@ -313,7 +313,9 @@ void calcButtonLabelPosition(ButtonInfo *button)
 Dimension scaleXDimension(AppInfo *app, Dimension unscaled)
 {
    Dimension scaled;
-   
+
+   if (app->defaultXResolution <= 0 || app->xResolution <= 0)
+      return unscaled;
    if (((app->defaultXResolution < app->xResolution) &&
 	((app->defaultXResolution + app->xFuzz) < app->xResolution)) ||
        ((app->xResolution < app->defaultXResolution) &&
@@ -328,7 +330,9 @@ Dimension scaleXDimension(AppInfo *app, Dimension unscaled)
 Dimension scaleYDimension(AppInfo *app, Dimension unscaled)
 {
    Dimension scaled;
-   
+
+   if (app->defaultYResolution <= 0 || app->yResolution <= 0)
+      return unscaled;
    if (((app->defaultYResolution < app->yResolution) &&
 	((app->defaultYResolution + app->yFuzz) < app->yResolution)) ||
        ((app->yResolution < app->defaultYResolution) &&
@@ -593,6 +597,8 @@ void createDialog(AppInfo *app)
       Dimension extraSpace = ((2 * d->w3.horizontalSpacing) +
 			      (2 * d->w3.shadowThickness));
       
+      if (d->indicator.w3.w.width + d->indicator.w3.horizontalSpacing == 0)
+	 d->indicator.w3.w.width = 1;
       if (d->indicator.maximumCount < 8) {
 	 d->indicator.maximumCount = 8;
       }
@@ -604,6 +610,8 @@ void createDialog(AppInfo *app)
 	     (d->indicator.w3.w.width + d->indicator.w3.horizontalSpacing))
 	    + 1;
       }
+      if (d->indicator.maximumCount < 1)
+	 d->indicator.maximumCount = 1;
       if (d->indicator.minimumCount <= 6) {
 	 d->indicator.minimumCount = 6;
       }
@@ -618,7 +626,7 @@ void createDialog(AppInfo *app)
       Dimension buttonAreaWidth;
       Dimension indicatorAreaWidth;
       Dimension extraIndicatorSpace;
-      Dimension singleIndicatorSpace;
+      int singleIndicatorSpace;
       Dimension interButtonSpace;
       Dimension w;
       Position leftX;
@@ -909,7 +917,7 @@ void paintLabel(AppInfo *app, Drawable draw, LabelInfo label)
    x = label.w.x;
    y = label.w.y + t->ascent;
    while (NULL != t) {
-      if (!first || label.fixedFont != NULL)
+      if (!first && label.fixedFont != NULL)
 	 XSetFont(app->dpy, app->textGC, label.fixedFont->fid);
       else
 	 first = 0;
@@ -1527,10 +1535,10 @@ int main(int argc, char **argv)
    app.screen_xoffset = 0;
    app.screen_yoffset = 0;
 
-   app.xResolution =
-      app.screen_width * 1000 / WidthMMOfScreen(app.screen);
-   app.yResolution =
-      app.screen_height * 1000 / HeightMMOfScreen(app.screen);
+   if (WidthMMOfScreen(app.screen) > 0)
+       app.xResolution = app.screen_width*1000 / WidthMMOfScreen(app.screen);
+   if (HeightMMOfScreen(app.screen) > 0)
+       app.yResolution = app.screen_height*1000 / HeightMMOfScreen(app.screen);
 
 #ifdef USE_XINERAMA
    if (XineramaIsActive(app.dpy) &&
