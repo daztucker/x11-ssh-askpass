@@ -229,7 +229,7 @@ long getResolutionResource(AppInfo *app, char *instanceName, char *className,
 #undef DefaultResolution
 
 void calcTextObjectExtents(TextObject *t, XFontStruct *font) {
-   if ((!t) || (!(t->text))) {
+   if (t == NULL || t->text == NULL || font == NULL) {
       return;
    }
    t->textLength = strlen(t->text);
@@ -241,13 +241,13 @@ void calcLabelTextExtents(LabelInfo *label)
 {
    TextObject *t;
    int first = 1;
-   
-   if ((!label) || (!(label->fullText)) || (!(label->font))) {
+
+   if (label == NULL || label->fullText == NULL || label->font == NULL) {
       return;
    }
    t = label->multiText;
    while (NULL != t) {
-      if (first) {
+      if (first || label->fixedFont == NULL) {
          calcTextObjectExtents(t, label->font);
 	 first = 0;
       } else
@@ -735,19 +735,25 @@ void destroyLabel(AppInfo *app, LabelInfo *label)
 void destroyDialog(AppInfo *app)
 {
    DialogInfo *d = app->dialog;
-   
+
+   if (d == NULL)
+      return;
    freeIf(d->title);
    freeIf(d->indicators);
 
    destroyLabel(app, &(d->label));
    destroyLabel(app, &(d->okButton.label));
    destroyLabel(app, &(d->cancelButton.label));
-   
-   XFree(d->sizeHints);
-   XFree(d->wmHints);
-   XFree(d->classHints);
-   XFree(d->windowName.value);
-   
+
+   if (d->sizeHints)
+      XFree(d->sizeHints);
+   if (d->wmHints)
+      XFree(d->wmHints);
+   if (d->classHints)
+      XFree(d->classHints);
+   if (d->windowName.value)
+      XFree(d->windowName.value);
+
    freeIf(d);
 }
 
@@ -892,7 +898,7 @@ void paintLabel(AppInfo *app, Drawable draw, LabelInfo label)
    Position y;
    int first = 1;
 
-   if (!(label.fullText)) {
+   if (label.fullText == NULL || label.font == NULL || label.multiText == NULL) {
       return;
    }
    XSetForeground(app->dpy, app->textGC, label.w.foreground);
@@ -903,7 +909,7 @@ void paintLabel(AppInfo *app, Drawable draw, LabelInfo label)
    x = label.w.x;
    y = label.w.y + t->ascent;
    while (NULL != t) {
-      if (!first)
+      if (!first || label.fixedFont != NULL)
 	 XSetFont(app->dpy, app->textGC, label.fixedFont->fid);
       else
 	 first = 0;
