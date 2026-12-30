@@ -24,10 +24,10 @@
  *     Trimmed unused functions.
  */
 
+#include <ctype.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
 #include <X11/Xlib.h>
 #include <X11/Xos.h>
 #include <X11/Xresource.h>
@@ -105,18 +105,19 @@ int
 get_integer_resource (char *res_name, char *res_class, int default_value)
 {
   int val;
+  unsigned int uval;
   char c, *s = get_string_resource (res_name, res_class);
   char *ss = s;
   if (!s) return default_value;
 
-  while (*ss && *ss <= ' ') ss++;			/* skip whitespace */
+  while (*ss && isspace((unsigned char)*ss)) ss++;	/* skip whitespace */
 
   if (ss[0] == '0' && (ss[1] == 'x' || ss[1] == 'X'))	/* 0x: parse as hex */
     {
-      if (1 == sscanf (ss+2, "%x %c", &val, &c))
+      if (1 == sscanf (ss+2, "%x %c", &uval, &c))
 	{
 	  free (s);
-	  return val;
+	  return (int)uval;
 	}
     }
   else							/* else parse as dec */
@@ -161,11 +162,8 @@ get_pixel_resource (char *res_name, char *res_class,
   char *s2;
   if (!s) goto DEFAULT;
 
-  for (s2 = s + strlen(s) - 1; s2 > s; s2--)
-    if (*s2 == ' ' || *s2 == '\t')
-      *s2 = 0;
-    else
-      break;
+  for (s2 = s + strlen(s); s2 > s && isspace((unsigned char)s2[-1]); s2--)
+    s2[-1] = '\0';
 
   if (! XParseColor (dpy, cmap, s, &color))
     {
