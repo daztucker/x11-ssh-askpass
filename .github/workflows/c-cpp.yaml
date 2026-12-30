@@ -17,6 +17,10 @@ jobs:
           - ubuntu-24.04
           - ubuntu-26.04
           - ubuntu-latest
+          - macos-15-intel
+          - macos-26
+          - xcode-27
+          - macos-latest
         config:
           - ""
           - --with-xinerama
@@ -31,7 +35,8 @@ jobs:
           sudo apt install -y libxt-dev libxinerama-dev autoconf automake
           ;;
         Darwin)
-          brew install autoconf automake
+          brew install --cask xquartz
+          brew install autoconf automake libxt libxinerama
           ;;
         esac
     - name: checkout git repo
