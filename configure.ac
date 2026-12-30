@@ -2,24 +2,42 @@ AC_INIT([x11-ssh-askpass],[1.2.4.1],[x11-ssh-askpass@dtucker.net])
 AM_INIT_AUTOMAKE([foreign])
 AC_CONFIG_HEADERS([config.h])
 AC_PROG_CC
-PKG_CHECK_MODULES([X11],[x11])
-PKG_CHECK_MODULES([XT],[xt])
+AC_PROG_CPP
 
 AC_ARG_WITH([xinerama],
-    [  --with-xinerama=yes|no  Enable/disable use of Xinerama],
-    [
-	with_xinerama="$withval"
-    ]
+    [ --with-xinerama=yes|no  Enable/disable use of Xinerama],
+    [ with_xinerama="$withval" ]
 )
+use_xinerama=no
 
-if test "x$with_xinerama" != "xno"; then
-	PKG_CHECK_MODULES([XINERAMA],[xinerama],
-	    [AC_DEFINE([USE_XINERAMA], [1], [Use Xinerama])],
-	    [if test "x$with_xinerama" = "xyes"; then
-		AC_MSG_ERROR([Xinerama requested but not available])
-	     fi
-	    ]
-	)
+PKG_PROG_PKG_CONFIG
+if test ! -z "$PKG_CONFIG"; then
+	PKG_CHECK_MODULES([X11], [x11])
+	PKG_CHECK_MODULES([XT], [xt])
+	if test "x$with_xinerama" != "xno"; then
+		PKG_CHECK_MODULES([XINERAMA], [xinerama],
+		    [use_xinerama=yes], [:])
+	fi
+else
+	AC_PATH_XTRA
+	CPPFLAGS="$CPPFLAGS $X_CFLAGS"
+	LDFLAGS="$LDFLAGS $X_LIBS"
+	AC_CHECK_LIB([X11], [XOpenDisplay], [],
+	    [AC_MSG_ERROR([libX11 not found])])
+	AC_CHECK_LIB([Xt], [XtToolkitInitialize], [],
+	    [AC_MSG_ERROR([libXt not found])])
+	if test "x$with_xinerama" != "xno"; then
+		AC_CHECK_LIB([Xinerama], [XineramaIsActive], [
+		    LIBS="-lXinerama $LIBS"
+		    use_xinerama=yes
+		], [:])
+	fi
+fi
+
+if test "x$use_xinerama" = "xyes"; then
+	AC_DEFINE([USE_XINERAMA], [1], [Use Xinerama])
+elif test "x$with_xinerama" = "xyes" && test "x$use_xinerama" != "xyes"; then
+	AC_MSG_ERROR([Xinerama requested but not available])
 fi
 
 AC_CHECK_FUNCS([explicit_bzero explicit_memset memset_s])
