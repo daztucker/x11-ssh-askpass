@@ -1160,7 +1160,8 @@ void performGrab(AppInfo *app, int grabType, char *grabTypeName,
 	    helpful_message = 1;
 	 }
 	 seconds += app->grabRetryInterval;
-	 sleep(app->grabRetryInterval);
+	 if (seconds < app->grabFailTimeout)
+	    sleep(app->grabRetryInterval);
       }
       if (GrabSuccess != status) {
 	 char *reason = "reason unknown";
