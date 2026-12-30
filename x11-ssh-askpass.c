@@ -1121,9 +1121,7 @@ void performGrab(AppInfo *app, int grabType, char *grabTypeName,
       unsigned int eventMask = ButtonPressMask | ButtonReleaseMask;
       Window confineTo = None;
       Cursor cursor = None;
-      
-      *isGrabbed = True;
-      
+
       if (NULL == grabTypeName) {
 	 fprintf(stderr, "%s[%ld]: performGrab: null grab type name.\n",
 		 app->appName, (long) app->pid);
@@ -1148,6 +1146,7 @@ void performGrab(AppInfo *app, int grabType, char *grabTypeName,
 	 }
 	 XSync(app->dpy, False);
 	 if (GrabSuccess == status) {
+	    *isGrabbed = True;
 	    if (helpful_message) {
 	       fprintf(stderr, "%s[%ld]: Got %s.\n",
 		       app->appName, (long) app->pid, grabTypeName);
@@ -1195,8 +1194,9 @@ void grabKeyboard(AppInfo *app)
 
 void ungrabKeyboard(AppInfo *app)
 {
-   if (app->grabKeyboard) {
+   if (app->isKeyboardGrabbed) {
       XUngrabKeyboard(app->dpy, CurrentTime);
+      app->isKeyboardGrabbed = False;
    }
 }
 
@@ -1208,8 +1208,9 @@ void grabPointer(AppInfo *app)
 
 void ungrabPointer(AppInfo *app)
 {
-   if (app->grabPointer) {
+   if (app->isPointerGrabbed) {
       XUngrabPointer(app->dpy, CurrentTime);
+      app->isPointerGrabbed = False;
    }
 }
 
