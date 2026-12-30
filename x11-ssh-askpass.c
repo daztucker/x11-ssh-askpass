@@ -1227,8 +1227,9 @@ void grabServer(AppInfo *app)
 
 void ungrabServer(AppInfo *app)
 {
-   if (app->grabServer) {
+   if (app->isServerGrabbed) {
       XUngrabServer(app->dpy);
+      app->isServerGrabbed = False;
    }
 }
 
@@ -1577,9 +1578,9 @@ int main(int argc, char **argv)
       XtAppNextEvent(app.appContext, &event);
       switch (event.type) {
        case Expose:
-	 grabServer(&app);
 	 grabKeyboard(&app);
 	 grabPointer(&app);
+	 grabServer(&app);
 	 if (event.xexpose.count) {
 	    break;
 	 }
