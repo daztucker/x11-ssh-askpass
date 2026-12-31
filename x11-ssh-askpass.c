@@ -36,6 +36,7 @@
 #include "includes.h"
 
 #include <ctype.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -139,46 +140,37 @@ unsigned int getUnsignedIntegerResource(AppInfo *app, char *instanceName,
 					char *className,
 					unsigned int defaultValue)
 {
-   int n;
-   unsigned int value;
-   char c;
+   unsigned int ret = defaultValue;
+   unsigned long value;
    char *s = get_string_resource(instanceName, className);
-   char *cp = s;
-   
+   char *cp = s, *ep;
+
    if (NULL == s) {
-      return(defaultValue);
+      return ret;
    }
-   while ((*cp) && isspace((unsigned char)*cp)) {
-      /* Skip whitespace. */
-      cp++;
-   }
-   if (*cp) {
-      if (('0' == cp[0]) && cp[1]) {
-	 if (('x' == cp[1]) || ('X' == cp[1])) {
-	    /* Hex */
-	    n = sscanf(cp + 2, "%x %c", &value, &c);
-	 } else {
-	    /* Octal */
-	    n = sscanf(cp + 1, "%o %c", &value, &c);
-	 }
-	 if (1 == n) {
-	    free(s);
-	    return(value);
-	 }
-      } else {
-	 /* Unsigned Decimal */
-	 n = sscanf(cp, "%u %c", &value, &c);
-	 if (1 == n) {
-	    free(s);
-	    return(value);
+   while ((*cp) && isspace((unsigned char)*cp))
+      cp++;	/* Skip leading whitespace. */
+
+   /* Accept only non-negative numbers. */
+   if (*cp && *cp != '-') {
+      errno = 0;
+      value = strtoul(cp, &ep, 0);
+      if (ep != cp && errno != ERANGE && value <= UINT_MAX) {
+	 while (*ep && isspace((unsigned char)*ep))
+	    ep++;	/* Skip trailing whitespace. */
+	 if (*ep == '\0') {
+	    /* Nothing left, success! */
+	    ret = value;
+	    goto out;
 	 }
       }
    }
    /* If we get here, no conversion succeeded. */
    fprintf(stderr, "%s[%ld]: invalid value '%s' for %s.\n",
 	   app->appName, (long) app->pid, s, instanceName);
+ out:
    free(s);
-   return(defaultValue);
+   return ret;
 }
 
 /* Default resolution is 75 dots/inch.  1 in = 2.54 cm. */
