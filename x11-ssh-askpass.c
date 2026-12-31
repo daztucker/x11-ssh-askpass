@@ -66,6 +66,8 @@
 #undef MAX
 #define MAX(a,b) (((a) > (b)) ? (a) : (b))
 
+#define UNUSED_ARG(x) ((void)(x))
+
 char *progname = NULL;
 char *progclass = NULL;
 XrmDatabase db = 0;
@@ -1348,13 +1350,10 @@ void handleKeyPress(AppInfo *app, XEvent *event)
 
 Bool eventIsInsideButton(AppInfo *app, XEvent *event, ButtonInfo button)
 {
-   /* 'gcc -Wall' complains about 'app' being an unused parameter. 
-    * Tough.  We might want to use it later, and then we don't have
-    * to change it in each place it's called.  Performance won't suffer.
-    */
    int status = False;
    int x, y;
-   
+
+   UNUSED_ARG(app);	/* we don't use this yet but might later. */
    switch(event->type) {
     case ButtonPress:
     case ButtonRelease:
@@ -1456,10 +1455,9 @@ void handlePointerMotion(AppInfo *app, XEvent *event)
 
 void handleInputTimeout(XtPointer data, XtIntervalId *timerId)
 {
-   /* 'gcc -Wall' complains about 'timerId' being an unused parameter.
-    * Tough.  Xt forces us to have it here.  Like it.
-    */
    AppInfo *app = (AppInfo *) data;
+
+   UNUSED_ARG(timerId);	/* required by Xt but we don't use it. */
    if (app->inputTimeoutActive) {
       app->inputTimeoutActive = False;
       fprintf(stderr, "%s[%ld]: *Yawn*...timed out after %lu seconds.\n",
