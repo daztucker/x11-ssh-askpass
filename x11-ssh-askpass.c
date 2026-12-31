@@ -402,9 +402,11 @@ void createDialog(AppInfo *app)
    /* inputTimeout resource specified in seconds for easy human interface.
     * Convert to milliseconds here.
     */
-   app->inputTimeout = (unsigned long) 1000 *
+   app->inputTimeout =
       getUnsignedIntegerResource(app, "inputTimeout", "InputTimeout", 0);
-   
+   app->inputTimeout = app->inputTimeout > ULONG_MAX / 1000 ? ULONG_MAX :
+      app->inputTimeout * 1000;
+
    app->defaultXResolution =
       getResolutionResource(app, "defaultXResolution", "DefaultXResolution",
 			    "75/in");
