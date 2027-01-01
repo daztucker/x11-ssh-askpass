@@ -1263,8 +1263,12 @@ void acceptAction(AppInfo *app)
       cleanUp(app);
       outOfMemory(app, __LINE__);
    }
-   fputs(app->buf, stdout);
-   fputc('\n', stdout);
+   if (fputs(app->buf, stdout) == EOF || fputc('\n', stdout) == EOF ||
+	 fflush(stdout) == EOF) {
+      fprintf(stderr, "%s[%ld]: failed to write passphrase: %s\n",
+	      app->appName, (long) app->pid, strerror(errno));
+      exitApp(app, EXIT_STATUS_ERROR);
+   }
    exitApp(app, EXIT_STATUS_ACCEPT);
 }
 
