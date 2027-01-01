@@ -890,6 +890,12 @@ void createGCs(AppInfo *app)
    gcv.fill_style = FillSolid;
    gcvMask |= GCFillStyle;
    app->dimGC = XCreateGC(app->dpy, app->rootWindow, gcvMask, &gcv);
+
+   if (app->fillGC == NULL || app->borderGC == NULL || app->textGC == NULL ||
+       app->brightGC == NULL || app->dimGC == NULL) {
+      destroyDialog(app);
+      outOfMemory(app, __LINE__);
+   }
 }
 
 void destroyGCs(AppInfo *app)
