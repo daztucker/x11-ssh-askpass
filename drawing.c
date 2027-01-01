@@ -17,6 +17,8 @@
 
 #include <X11/Intrinsic.h>
 
+#include "drawing.h"
+
 void
 draw_shaded_rectangle (Display *dpy, Window window,
 		       int x, int y,

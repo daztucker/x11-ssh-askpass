@@ -224,7 +224,7 @@ long getResolutionResource(AppInfo *app, char *instanceName, char *className,
 }
 #undef DefaultResolution
 
-void calcTextObjectExtents(TextObject *t, XFontStruct *font) {
+static void calcTextObjectExtents(TextObject *t, XFontStruct *font) {
    if (t == NULL || t->text == NULL || font == NULL) {
       return;
    }
@@ -341,7 +341,7 @@ Dimension scaleYDimension(AppInfo *app, Dimension unscaled)
 }
 
 /* Assumes 's' is non-NULL. */
-TextObject *createTextObject(AppInfo *app, char *s)
+static TextObject *createTextObject(AppInfo *app, char *s)
 {
    TextObject *t = malloc(sizeof(*t));
    if (NULL == t) {
@@ -357,7 +357,7 @@ TextObject *createTextObject(AppInfo *app, char *s)
 }
 
 /* Assumes 'label' object exists and is zeroed. */
-void createLabel(AppInfo *app, char *text, LabelInfo *label)
+static void createLabel(AppInfo *app, char *text, LabelInfo *label)
 {
    char *substring;
    TextObject *t;
@@ -722,7 +722,7 @@ void createDialog(AppInfo *app)
    app->dialog = d;
 }
 
-void destroyLabel(AppInfo *app, LabelInfo *label)
+static void destroyLabel(AppInfo *app, LabelInfo *label)
 {
    TextObject *thisTextObject;
    TextObject *nextTextObject;
