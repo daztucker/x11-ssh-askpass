@@ -836,7 +836,8 @@ void createDialogWindow(AppInfo *app)
 		    app->argv, app->argc, d->sizeHints,
 		    d->wmHints, d->classHints);
    XSetTransientForHint(app->dpy, d->dialogWindow, app->rootWindow);
-   
+
+   app->wmProtocolsAtom = XInternAtom(app->dpy, "WM_PROTOCOLS", False);
    app->wmDeleteWindowAtom = XInternAtom(app->dpy, "WM_DELETE_WINDOW", False);
    XSetWMProtocols(app->dpy, d->dialogWindow, &(app->wmDeleteWindowAtom), 1);
 }
@@ -1631,6 +1632,7 @@ int main(int argc, char **argv)
 	 break;
        case ClientMessage:
 	 if ((32 == event.xclient.format) &&
+	     (event.xclient.message_type == app.wmProtocolsAtom) &&
 	     ((unsigned long) event.xclient.data.l[0] ==
 	      app.wmDeleteWindowAtom)) {
 	    cancelAction(&app);

@@ -176,9 +176,10 @@ typedef struct
    XtAppContext appContext;
    Widget toplevelShell;
    XrmDatabase resourceDb;
-   
+
+   Atom wmProtocolsAtom;
    Atom wmDeleteWindowAtom;
-   
+
    GC fillGC;
    GC borderGC;
    GC textGC;
