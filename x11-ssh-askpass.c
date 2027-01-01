@@ -56,6 +56,7 @@
 #include <X11/Xlib.h>
 #include <X11/Intrinsic.h>
 #include <X11/Xos.h>
+#include <X11/keysym.h>
 #ifdef USE_XINERAMA
 #include <X11/extensions/Xinerama.h>
 #endif
@@ -1309,18 +1310,42 @@ void handleKeyPress(AppInfo *app, XEvent *event)
 {
    char s[2];
    int n;
+   KeySym ks = NoSymbol;
 
    if (event->xkey.send_event) {
       /* Pay no attention to synthetic key events. */
       return;
    }
    cancelInputTimeout(app);
-   n = XLookupString(&(event->xkey), s, 1, NULL, NULL);
+   n = XLookupString(&(event->xkey), s, 1, &ks, NULL);
 
+   /* Handle named/special keys first. */
+   switch (ks) {
+    case XK_BackSpace:
+    case XK_Delete:
+    case XK_KP_Delete:
+      backspacePassphrase(app);
+      return;
+    case XK_Clear:
+      erasePassphrase(app);
+      return;
+    case XK_Return:
+    case XK_KP_Enter:
+    case XK_Linefeed:
+      acceptAction(app);
+      return;
+    case XK_Escape:
+    case XK_Cancel:
+      cancelAction(app);
+      return;
+    default:
+       break;
+   }
    if (1 != n || s[0] == '\0') {
       return;
    }
    s[1] = '\0';
+   /* Handle ctrl+key combinations and regular characters. */
    switch (s[0]) {
     case '\010':
     case '\177':
