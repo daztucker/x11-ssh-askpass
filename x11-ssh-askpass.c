@@ -1577,12 +1577,13 @@ int main(int argc, char **argv)
 
 #ifdef USE_XINERAMA
    if (XineramaIsActive(app.dpy) &&
-      (screens = XineramaQueryScreens(app.dpy, &nscreens)) != NULL &&
-      nscreens) {
-      app.screen_width = screens[0].width;
-      app.screen_height = screens[0].height;
-      app.screen_xoffset = screens[0].x_org;
-      app.screen_yoffset = screens[0].y_org;
+      (screens = XineramaQueryScreens(app.dpy, &nscreens)) != NULL) {
+      if (nscreens > 0) {
+	 app.screen_width = screens[0].width;
+	 app.screen_height = screens[0].height;
+	 app.screen_xoffset = screens[0].x_org;
+	 app.screen_yoffset = screens[0].y_org;
+      }
       XFree(screens);
    }
 #endif
