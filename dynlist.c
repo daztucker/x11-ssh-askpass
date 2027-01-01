@@ -21,9 +21,13 @@
  * appear in supporting documentation.
  */
 
+#include "includes.h"
+
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <strings.h>
 
 #include "dynlist.h"
 
@@ -38,9 +42,13 @@ int append_to_buf(char **buf, int *buflen, int *i, int c)
 	if (*i >= *buflen) {
 		tmp_len = (size_t)*buflen + BUF_CHUNK_SIZE;
 		if (tmp_len >= INT_MAX ||
-		    (tmp_buf = realloc(*buf, tmp_len)) == NULL)
+		    (tmp_buf = malloc(tmp_len)) == NULL)
 			return APPEND_FAILURE;
-
+		if (*buf != NULL) {
+			memcpy(tmp_buf, *buf, (size_t)*buflen);
+			explicit_bzero(*buf, (size_t)*buflen);
+			free(*buf);
+		}
 		*buf = tmp_buf;
 		*buflen = tmp_len;
 #ifdef DEBUG
