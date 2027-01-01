@@ -25,6 +25,8 @@
  */
 
 #include <ctype.h>
+#include <errno.h>
+#include <limits.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -101,38 +103,35 @@ get_boolean_resource (char *res_name, char *res_class, Bool default_value)
   return ret;
 }
 
-int 
+/*
+ * Despite the name, this is used mostly for Dimensions and thus limits
+ * values to what fits in an unsigned short.
+ */
+int
 get_integer_resource (char *res_name, char *res_class, int default_value)
 {
-  int val;
-  unsigned int uval;
-  char c, *s = get_string_resource (res_name, res_class);
-  char *ss = s;
+  long val;
+  int ret = default_value;
+  char *ep, *s = get_string_resource (res_name, res_class);
+
   if (!s) return default_value;
 
-  while (*ss && isspace((unsigned char)*ss)) ss++;	/* skip whitespace */
-
-  if (ss[0] == '0' && (ss[1] == 'x' || ss[1] == 'X'))	/* 0x: parse as hex */
-    {
-      if (1 == sscanf (ss+2, "%x %c", &uval, &c))
-	{
-	  free (s);
-	  return (int)uval;
-	}
+  errno = 0;
+  val = strtol(s, &ep, 0);
+  if (ep != s && errno != ERANGE && val >= 0 && val <= USHRT_MAX) {
+    while (*ep && isspace((unsigned char)*ep))
+      ep++;  /* strip remaining whitespace */
+    if (*ep == '\0') {
+      ret = (int)val;
+      goto out;
     }
-  else							/* else parse as dec */
-    {
-      if (1 == sscanf (ss, "%d %c", &val, &c))
-	{
-	  free (s);
-	  return val;
-	}
-    }
+  }
 
   fprintf (stderr, "%s: %s must be an integer, not %s.\n",
 	   progname, res_name, s);
-  free (s);
-  return default_value;
+ out:
+  free(s);
+  return ret;
 }
 
 unsigned int
