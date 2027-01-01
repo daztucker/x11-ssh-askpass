@@ -793,7 +793,11 @@ void createDialogWindow(AppInfo *app)
       outOfMemory(app, __LINE__);
    }
    d->sizeHints->flags = 0;
+   d->sizeHints->x = d->w3.w.x;
+   d->sizeHints->y = d->w3.w.y;
    d->sizeHints->flags |= PPosition;
+   d->sizeHints->width = d->w3.w.width;
+   d->sizeHints->height = d->w3.w.height;
    d->sizeHints->flags |= PSize;
    d->sizeHints->min_width = d->w3.w.width;
    d->sizeHints->min_height = d->w3.w.height;
@@ -831,7 +835,7 @@ void createDialogWindow(AppInfo *app)
    XSetWMProperties(app->dpy, d->dialogWindow, &(d->windowName), NULL,
 		    app->argv, app->argc, d->sizeHints,
 		    d->wmHints, d->classHints);
-   XSetTransientForHint(app->dpy, d->dialogWindow, d->dialogWindow);
+   XSetTransientForHint(app->dpy, d->dialogWindow, app->rootWindow);
    
    app->wmDeleteWindowAtom = XInternAtom(app->dpy, "WM_DELETE_WINDOW", False);
    XSetWMProtocols(app->dpy, d->dialogWindow, &(app->wmDeleteWindowAtom), 1);
