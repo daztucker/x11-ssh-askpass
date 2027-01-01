@@ -191,7 +191,7 @@ long getResolutionResource(AppInfo *app, char *instanceName, char *className,
     * the length of the units[] array above!
     */
    n = sscanf(s, "%ld / %2s", &resolution, units);
-   if (n != 2) {
+   if (n != 2 || resolution == LONG_MIN) {
       fprintf(stderr, "%s[%ld]: invalid value '%s' for %s.\n",
 	      app->appName, (long) app->pid, s, instanceName);
       resolution = DefaultResolution;
@@ -207,7 +207,8 @@ long getResolutionResource(AppInfo *app, char *instanceName, char *className,
 	  (0 == strcmp(units, "i")) ||
 	  (0 == strcmp(units, "\""))) {
 	 /* dots/inch */
-	 resolution = resolution * 10000 / 254;
+	 resolution = resolution > LONG_MAX / 10000 ? DefaultResolution :
+	    resolution * 10000 / 254;
       } else if ((0 == strcmp(units, "m")) ||
 		 (0 == strcmp(units, "me"))) {
 	 /* dots/meter; no conversion necessary */
