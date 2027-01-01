@@ -312,9 +312,9 @@ Dimension scaleXDimension(AppInfo *app, Dimension unscaled)
    if (app->defaultXResolution <= 0 || app->xResolution <= 0)
       return unscaled;
    if (((app->defaultXResolution < app->xResolution) &&
-	((app->defaultXResolution + app->xFuzz) < app->xResolution)) ||
+	((app->xResolution - app->defaultXResolution) > app->xFuzz)) ||
        ((app->xResolution < app->defaultXResolution) &&
-	((app->xResolution + app->xFuzz) < app->defaultXResolution))) {
+	((app->defaultXResolution - app->xResolution) > app->xFuzz))) {
       scaled = (unscaled * app->xResolution) / app->defaultXResolution;
    } else {
       scaled = unscaled;
@@ -329,9 +329,9 @@ Dimension scaleYDimension(AppInfo *app, Dimension unscaled)
    if (app->defaultYResolution <= 0 || app->yResolution <= 0)
       return unscaled;
    if (((app->defaultYResolution < app->yResolution) &&
-	((app->defaultYResolution + app->yFuzz) < app->yResolution)) ||
+	((app->yResolution - app->defaultYResolution) > app->yFuzz)) ||
        ((app->yResolution < app->defaultYResolution) &&
-	((app->yResolution + app->yFuzz) < app->defaultYResolution))) {
+	((app->defaultYResolution - app->yResolution) > app->yFuzz))) {
       scaled = (unscaled * app->yResolution) / app->defaultYResolution;
    } else {
       scaled = unscaled;
