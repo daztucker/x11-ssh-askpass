@@ -2,9 +2,9 @@ name: CI
 permissions: read-all
 on:
   push:
-    paths: [ '**.c', '**.h', '**.m4', '**.ac', '**.in', '**.sh', '**.yaml']
+    paths: [ '**.c', '**.h', '**.m4', '**.ac', '**.ad', '**.am', '**.in', '**.sh', '**.yaml']
   pull_request:
-    paths: [ '**.c', '**.h', '**.m4', '**.ac', '**.in', '**.sh', '**.yaml']
+    paths: [ '**.c', '**.h', '**.m4', '**.ac', '**.ad', '**.am', '**.in', '**.sh', '**.yaml']
 
 jobs:
   ci:
