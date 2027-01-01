@@ -26,6 +26,7 @@
 ! +-------------+
 
 *Dialog.font:			-adobe-new century schoolbook-bold-r-normal-*-*-140-*-*-*-*-iso8859-1
+*Dialog.fixedFont:		-adobe-courier-medium-r-normal-*-*-140-*-*-*-*-iso8859-1
 *?.foreground:			rgb:54/ff/9f
 *?.background:			rgb:2e/8b/57
 *topShadowColor:		rgb:43/cd/80

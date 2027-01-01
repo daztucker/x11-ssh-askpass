@@ -26,6 +26,7 @@
 ! +-----------------+
 
 *Dialog.font:			-adobe-helvetica-bold-r-normal-*-*-120-*-*-*-*-iso8859-1
+*Dialog.fixedFont:		-adobe-courier-medium-r-normal-*-*-120-*-*-*-*-iso8859-1
 *?.foreground:			rgb:00/00/00
 *?.background:			rgb:c0/c0/c0
 *topShadowColor:		rgb:e5/e5/e5

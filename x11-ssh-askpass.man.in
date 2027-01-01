@@ -229,6 +229,8 @@ The title of the application as specified to the window manager.
 The label displayed above the led indicators.
 .It Cm font ( No class Cm Font )
 The font to be used to display the label.
+.It Cm fixedFont ( No class Cm FixedFont )
+The fixed-width font to be used for subsequent lines of a multi-line label.
 .El
 .Pp
 The following Resources are recognized by the dialog, button, and
