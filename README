@@ -104,6 +104,10 @@ x11-ssh-askpass is available at:
 
   https://github.com/openssh/x11-ssh-askpass
 
+Release tarballs, including the original ones released by Jim, are available at
+
+   https://github.com/openssh/x11-ssh-askpass/releases
+
 +--------------------------+
 | Copyright, License, Etc. |
 +--------------------------+
