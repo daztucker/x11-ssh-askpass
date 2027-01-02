@@ -54,6 +54,7 @@
 /* ... end */
 
 #include <X11/Xlib.h>
+#include <X11/Xatom.h>
 #include <X11/Intrinsic.h>
 #include <X11/Xos.h>
 #include <X11/keysym.h>
@@ -785,7 +786,8 @@ void createDialogWindow(AppInfo *app)
    XSetWindowAttributes attr;
    unsigned long attrMask = 0;
    DialogInfo *d = app->dialog;
-   
+   Atom wmState, wmStateAbove;
+
    attr.background_pixel = d->w3.w.background;
    attrMask |= CWBackPixel;
    attr.border_pixel = d->w3.borderColor;
@@ -857,6 +859,16 @@ void createDialogWindow(AppInfo *app)
    app->wmProtocolsAtom = XInternAtom(app->dpy, "WM_PROTOCOLS", False);
    app->wmDeleteWindowAtom = XInternAtom(app->dpy, "WM_DELETE_WINDOW", False);
    XSetWMProtocols(app->dpy, d->dialogWindow, &(app->wmDeleteWindowAtom), 1);
+
+   /*
+    * Tell EWMH window managers to stack our dialog above any always-on-top
+    * windows.  Should be ignored by non-EWMH window managers.
+    */
+   wmState = XInternAtom(app->dpy, "_NET_WM_STATE", False);
+   wmStateAbove = XInternAtom(app->dpy, "_NET_WM_STATE_ABOVE", False);
+   if (wmState != None && wmStateAbove != None)
+      XChangeProperty(app->dpy, d->dialogWindow, wmState, XA_ATOM, 32,
+		      PropModeReplace, (unsigned char *)&wmStateAbove, 1);
 }
 
 void createGCs(AppInfo *app)
