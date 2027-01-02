@@ -102,12 +102,18 @@ void freeFontIf(AppInfo *app, XFontSet f)
 
 XFontSet getFontResource(AppInfo *app, char *instanceName, char *className)
 {
-   char *s = NULL, *fallbackFont = "fixed", **missing = NULL;
+   char *s = NULL, *fontList = NULL, **missing = NULL;
+   char *fallbackFont = "fixed,-*-*-medium-r-normal--13-*-*-*-*-*-*-*,*";
    int nmissing = 0;
    XFontSet f = NULL;
+   size_t len;
 
    if ((s = get_string_resource(instanceName, className)) != NULL) {
-      f = XCreateFontSet(app->dpy, s, &missing, &nmissing, NULL);
+      len = strlen(s) + 1 + strlen(fallbackFont) + 1;
+      if ((fontList = malloc(len)) == NULL)
+	 outOfMemory(app, __LINE__);
+      snprintf(fontList, len, "%s,%s", s, fallbackFont);
+      f = XCreateFontSet(app->dpy, fontList, &missing, &nmissing, NULL);
       if (missing != NULL) {
 	 XFreeStringList(missing);
 	 missing = NULL;
@@ -126,6 +132,7 @@ XFontSet getFontResource(AppInfo *app, char *instanceName, char *className)
         exit(EXIT_STATUS_ERROR);
    }
 
+   free(fontList);
    free(s);
    return(f);
 }
