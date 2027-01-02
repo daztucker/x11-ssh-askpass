@@ -233,7 +233,7 @@ The title of the application as specified to the window manager.
 .It Cm label ( No class Cm Label )
 The label displayed above the led indicators.
 .It Cm font ( No class Cm Font )
-The font to be used to display the label.
+The font to be used to display the first line of the label.
 .It Cm fixedFont ( No class Cm FixedFont )
 The fixed-width font to be used for subsequent lines of a multi-line label.
 .El
@@ -287,8 +287,9 @@ the string to display on the button.
 the font to use for this button label.
 .El
 .Sh FILES
-.Bl -tag -width "@APP_DEFAULTS_DIR@/SshAskpass" -compact
+.Bl -tag -width Ds -compact
 .It Pa @APP_DEFAULTS_DIR@/SshAskpass
+The default application resources.
 .El
 .Sh SEE ALSO
 .Xr ssh 1 ,
