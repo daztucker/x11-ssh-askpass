@@ -13,7 +13,7 @@ stamp-h1
 x11-ssh-askpass.1x
 x11-ssh-askpass.man
 openbsd-compat/.dirstamp
-# Automake files, might want these in release branch.
+# Ignored on main branch.
 Makefile.in
 aclocal.m4
 compile
