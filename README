@@ -85,10 +85,10 @@ example:
 
   ./configure --with-app-defaults=SshAskpass-green.ad
 
-The app-defaults file installs into wherever your X11 configuration
-prefers app-defaults files to be (usually something like
-/usr/lib/X11/app-defaults/).  To install the app-defaults file
-somewhere else (for example, /usr/local/lib/X11/app-defaults/), use:
+The app-defaults file installs into wherever your X11 configuration prefers
+app-defaults files to be (usually ${sysconfdir}/X11/app-defaults/).
+To install the app-defaults file somewhere else (for example,
+/usr/local/lib/X11/app-defaults/), use:
 
   ./configure --with-app-defaults-dir=/usr/local/lib/X11/app-defaults
 
