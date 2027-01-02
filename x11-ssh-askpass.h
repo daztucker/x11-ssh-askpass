@@ -74,18 +74,17 @@ typedef struct TextObjectStruct
 {
    char *text;
    int textLength;
-   int direction;
    int ascent;
    int descent;
-   XCharStruct overall;
+   XRectangle overall;
    struct TextObjectStruct *next;
 } TextObject;
 
 typedef struct
 {
    char *fullText;
-   XFontStruct *font;
-   XFontStruct *fixedFont;
+   XFontSet font;
+   XFontSet fixedFont;
    TextObject *multiText;
    WidgetInfo w;
 } LabelInfo;
@@ -206,9 +205,9 @@ typedef struct
 
 void outOfMemory(AppInfo *app, int line);
 void freeIf(void *p);
-void freeFontIf(AppInfo *app, XFontStruct *f);
+void freeFontIf(AppInfo *app, XFontSet f);
 
-XFontStruct *getFontResource(AppInfo *app, char *instanceName, char *className);
+XFontSet getFontResource(AppInfo *app, char *instanceName, char *className);
 char *getStringResourceWithDefault(AppInfo *app, char *instanceName,
 				   char *className, char *defaultText);
 unsigned int getUnsignedIntegerResource(AppInfo *app, char *instanceName,

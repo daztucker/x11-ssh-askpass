@@ -93,24 +93,33 @@ void freeIf(void *p)
    }
 }
 
-void freeFontIf(AppInfo *app, XFontStruct *f)
+void freeFontIf(AppInfo *app, XFontSet f)
 {
    if (f) {
-      XFreeFont(app->dpy, f);
+      XFreeFontSet(app->dpy, f);
    }
 }
 
-XFontStruct *getFontResource(AppInfo *app, char *instanceName, char *className)
+XFontSet getFontResource(AppInfo *app, char *instanceName, char *className)
 {
-   char *s = NULL, *fallbackFont = "fixed";
-   XFontStruct *f = NULL;
+   char *s = NULL, *fallbackFont = "fixed", **missing = NULL;
+   int nmissing = 0;
+   XFontSet f = NULL;
 
-   if ((s = get_string_resource(instanceName, className)) != NULL)
-      f = XLoadQueryFont(app->dpy, s);
-   if (f == NULL) {
-      f = XLoadQueryFont(app->dpy, fallbackFont);
+   if ((s = get_string_resource(instanceName, className)) != NULL) {
+      f = XCreateFontSet(app->dpy, s, &missing, &nmissing, NULL);
+      if (missing != NULL) {
+	 XFreeStringList(missing);
+	 missing = NULL;
+      }
    }
-
+   if (f == NULL) {
+      f = XCreateFontSet(app->dpy, fallbackFont, &missing, &nmissing, NULL);
+      if (missing != NULL) {
+	 XFreeStringList(missing);
+	 missing = NULL;
+      }
+   }
    if (f == NULL) {
         fprintf(stderr, "%s[%ld]: unable to load font.\n",
 	   app->appName, (long)app->pid);
@@ -224,13 +233,14 @@ long getResolutionResource(AppInfo *app, char *instanceName, char *className,
 }
 #undef DefaultResolution
 
-static void calcTextObjectExtents(TextObject *t, XFontStruct *font) {
+static void calcTextObjectExtents(TextObject *t, XFontSet font) {
    if (t == NULL || t->text == NULL || font == NULL) {
       return;
    }
    t->textLength = strlen(t->text);
-   XTextExtents(font, t->text, t->textLength, &(t->direction),
-		&(t->ascent), &(t->descent), &(t->overall));
+   XmbTextExtents(font, t->text, t->textLength, NULL, &(t->overall));
+   t->ascent = -(t->overall.y);
+   t->descent = (int)t->overall.height + t->overall.y;
 }
 
 void calcLabelTextExtents(LabelInfo *label)
@@ -874,8 +884,6 @@ void createGCs(AppInfo *app)
    gcvMask |= GCForeground;
    gcv.background = d->label.w.background;
    gcvMask |= GCBackground;
-   gcv.font = d->label.font->fid;
-   gcvMask |= GCFont;
    app->textGC = XCreateGC(app->dpy, app->rootWindow, gcvMask, &gcv);
    
    gcvMask = 0;
@@ -911,6 +919,7 @@ void destroyGCs(AppInfo *app)
 void paintLabel(AppInfo *app, Drawable draw, LabelInfo label)
 {
    TextObject *t;
+   XFontSet font;
    Position x;
    Position y;
    int first = 1;
@@ -920,19 +929,19 @@ void paintLabel(AppInfo *app, Drawable draw, LabelInfo label)
    }
    XSetForeground(app->dpy, app->textGC, label.w.foreground);
    XSetBackground(app->dpy, app->textGC, label.w.background);
-   XSetFont(app->dpy, app->textGC, label.font->fid);
-   
+   font = label.font;
+
    t = label.multiText;
    x = label.w.x;
    y = label.w.y + t->ascent;
    while (NULL != t) {
       if (!first && label.fixedFont != NULL)
-	 XSetFont(app->dpy, app->textGC, label.fixedFont->fid);
+	 font = label.fixedFont;
       else
 	 first = 0;
 
       if (t->text) {
-	 XDrawString(app->dpy, draw, app->textGC, x, y, t->text,
+	 XmbDrawString(app->dpy, draw, font, app->textGC, x, y, t->text,
 		     t->textLength);
       }
       y += t->descent;
@@ -1519,8 +1528,9 @@ int main(int argc, char **argv)
 #endif
 
    memset(&app, 0, sizeof(app));
-   
+
    progclass = "SshAskpass";
+   XtSetLanguageProc(NULL, NULL, NULL);
    app.toplevelShell = XtAppInitialize(&(app.appContext), progclass,
 					NULL, 0, &argc, argv,
 					defaults, NULL, 0);
