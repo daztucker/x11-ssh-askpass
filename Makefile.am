@@ -25,9 +25,9 @@ SshAskpass_ad.h: $(srcdir)/$(APP_DEFAULTS_FILE)
 	sed -n '/^[^!]/s/.*/"&",/p' <$(srcdir)/$(APP_DEFAULTS_FILE) >$@
 
 x11-ssh-askpass.1x: $(srcdir)/x11-ssh-askpass.man.in Makefile
-	sed -e 's|@NAME@|$(NAME)|g' \
-	    -e 's|@VERSION@|$(VERSION)|g' \
-	    -e 's|@APP_DEFAULTS_DIR@|$(askpassconfdir)|g' \
+	sed -e 's|[@]NAME[@]|$(NAME)|g' \
+	    -e 's|[@]VERSION[@]|$(VERSION)|g' \
+	    -e 's|[@]APP_DEFAULTS_DIR[@]|$(askpassconfdir)|g' \
 	    <$(srcdir)/x11-ssh-askpass.man.in >$@
 
 SshAskpass: $(srcdir)/$(APP_DEFAULTS_FILE)
