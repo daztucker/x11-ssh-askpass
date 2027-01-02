@@ -20,7 +20,7 @@ v*)	;;
 *)	echo "unknown branch $branch" ; exit 1 ;;
 esac
 
-if [ $(git diff configure.ac | wc -c) -ne 0 ]; then
+if [ $(git diff HEAD -- configure.ac | wc -c) -ne 0 ]; then
 	echo "uncommitted diff in configure.ac"
 	exit 1
 fi
@@ -41,7 +41,7 @@ mv .gitignore.new .gitignore
 git add .gitignore
 
 for i in $branchfiles; do
-	if grep -q $i .gitignore; then
+	if grep -qxF "$i" .gitignore; then
 		echo "branch-only file '$i' still in .gitignore"
 		exit 1
 	else
